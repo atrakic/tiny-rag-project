@@ -2,6 +2,8 @@
 
 A lightweight local RAG app for chatting with your own documents. Place files in the `data/` directory, index them locally with FastEmbed, store the vectors in Qdrant, and ask questions about the content through a simple chat interface.
 
+![Tiny Local RAG chat interface](screenshot.png)
+
 ## Supported data types
 
 The ingestion script handles common text-based and document files, including:
@@ -59,4 +61,3 @@ Try asking things like:
 
 - No OpenAI or external API key is required
 - The app is intentionally generic and works for user-owned files, not a fixed demo dataset
-- The app only indexes the files in `data/`; it does not rely on sample/default content
