@@ -24,7 +24,7 @@ Add your files to the `data/` directory before starting the app.
 ### Start the app
 
 ```bash
-docker compose up --build
+docker compose up --build -d
 ```
 
 Then open:
