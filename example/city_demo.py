@@ -99,14 +99,13 @@ def seed_demo_data(client: QdrantClient, collection_name: str):
 def main():
     args = parse_args()
     client = get_client(args.host, args.port)
+    ensure_collection(client, args.collection, args.vector_size)
 
     if args.action == "reset":
         delete_collection(client, args.collection)
         ensure_collection(client, args.collection, args.vector_size)
         seed_demo_data(client, args.collection)
         return
-
-    ensure_collection(client, args.collection, args.vector_size)
 
     if args.action == "seed":
         seed_demo_data(client, args.collection)
