@@ -1,4 +1,4 @@
-# Tiny Local RAG
+# Tiny local RAG
 
 A lightweight local RAG app for chatting with your own documents. Place files in the `data/` directory, index them locally with FastEmbed, store the vectors in Qdrant, and ask questions about the content through a simple chat interface.
 
@@ -24,14 +24,15 @@ Add your files to the `data/` directory before starting the app.
 ### Start the app
 
 ```bash
+# cp -a $HOME/Documents/*.{pdf,md} ./data
 docker compose up --build -d
 ```
 
 Then open:
 
-- http://localhost:3000 for the React client
-- http://localhost:8000/docs read API docs
-- http://localhost:6333/dashboard for the Qdrant dashboard
+- (http://localhost:3000)[React client]
+- (http://localhost:8000/doc)[API docs]
+- (http://localhost:6333/dashboard)[Qdrant dashboard]
 
 
 ## Architecture
@@ -50,14 +51,7 @@ If you change files in `data/` and want to refresh the index:
 docker compose exec server python scripts/load_user_data.py
 ```
 
-## Example questions
-
-Try asking things like:
-
-- "What are the main topics in this data?"
-- "Summarize contents in these documents."
-
 ## Notes
 
-- No OpenAI or external API key is required
-- The app is intentionally generic and works for user-owned files, not a fixed demo dataset
+- No external API key is required
+- The app is intentionally generic and works for user-owned files
